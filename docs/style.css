@@ -2575,21 +2575,13 @@ footer {
   nav a { font-size: 13px; padding-inline: 1px; }
 }
 
-.trial-picker,.trial-check,.revise-panel{border:1px solid var(--accent-line);background:var(--paper-warm);padding:14px 16px;border-radius:12px;min-width:0;margin:12px 0}
-.trial-picker summary,.revise-panel summary{cursor:pointer;color:var(--accent-deep);font-weight:700}
-.trial-picker summary small{display:inline-block;margin-inline-start:8px;font-size:.875rem;font-weight:500}
-.trial-picker p,.trial-check p,.revise-panel p{font-size:1rem;line-height:1.65;margin:8px 0}
-.trial-tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px}
-.trial-tabs button{font-size:.875rem;min-height:38px;padding:6px 14px}
-.trial-tabs button[aria-pressed=true]{background:var(--accent-deep);color:white;border-color:var(--accent-deep)}
-#trial-list{display:grid;gap:8px;max-height:min(42vh,385px);overflow:auto;padding:3px 5px 4px 3px;grid-template-columns:minmax(0,1fr)}
-button.trial-pick{display:grid;gap:4px;text-align:start;padding:12px;line-height:1.5;white-space:normal;font-weight:500;color:var(--ink);background:var(--card);font-size:1rem}
-.trial-pick small{font-size:.875rem;color:var(--accent-deep);font-weight:700}
-.trial-pick:hover,.trial-pick:focus-visible{border-color:var(--accent);background:var(--accent-tint)}
-.trial-check label,.trial-check input,.trial-check textarea{display:block;width:100%;margin:8px 0}
+.reading-check,.revise-panel{border:1px solid var(--accent-line);background:var(--paper-warm);padding:14px 16px;border-radius:12px;min-width:0;margin:12px 0}
+.revise-panel summary{cursor:pointer;color:var(--accent-deep);font-weight:700}
+.reading-check p,.revise-panel p{font-size:1rem;line-height:1.65;margin:8px 0}
+.reading-check label,.reading-check input,.reading-check textarea{display:block;width:100%;margin:8px 0}
 .revise-panel{background:var(--card);overflow-wrap:anywhere}
 .revise-panel details{margin-top:12px}
 .revise-panel label{display:flex;align-items:baseline;gap:8px;margin:8px 0;font-size:1rem}
 .revise-panel input[type=checkbox]{width:auto;accent-color:var(--accent-deep)}
 #revise-focus{white-space:normal;max-width:100%;overflow-wrap:anywhere}
-@media(max-width:540px){.trial-picker{padding:12px}.trial-picker summary small{display:block;margin-left:18px}.revise-panel{padding:10px}}
+@media(max-width:540px){.revise-panel{padding:10px}}

@@ -70,10 +70,10 @@ function updateRuntimeBadge() {
   const pill = $('runtime-pill');
   pill.classList.toggle('ready', ready);
   pill.textContent = ready
-    ? '公開測試版 · 餘 ' + runtimeState.remaining + ' 次'
-    : '公開測試版 · 僅供閱讀';
+    ? 'AI 研習 · 餘 ' + runtimeState.remaining + ' 次'
+    : '僅供閱讀';
   $('pilot-message').hidden = ready;
-  $('pilot-message').textContent = '本輪 AI 研習暫未開放或共用額度已用完。仍可從 15 條問題選一條，按「站內讀原文」免費試答。';
+  $('pilot-message').textContent = '本輪 AI 研習暫未開放或共用額度已用完。仍可輸入課題，按「站內讀原文」查閱史料。';
 }
 
 function showCatalogue() {
@@ -90,7 +90,7 @@ async function fetchRuntime() {
       showCatalogue();
     }
   } catch {
-    const link=el('a','開啟研習原站');link.href='https://xiaozhi-history-class.workspace-331033.chatgpt.site/?sample=all';link.rel='noopener noreferrer';link.target='_blank';$('pilot-message').replaceChildren('未能連接研習服務。你仍可選讀問題，或試試 ',link,'。');$('pilot-message').hidden=false;$('runtime-pill').textContent='服務暫未連接';return;
+    const link=el('a','開啟研習原站');link.href='https://xiaozhi-history-class.workspace-331033.chatgpt.site/';link.rel='noopener noreferrer';link.target='_blank';$('pilot-message').replaceChildren('未能連接研習服務。你仍可查閱課程，或試試 ',link,'。');$('pilot-message').hidden=false;$('runtime-pill').textContent='服務暫未連接';return;
   }
   updateRuntimeBadge();
 }
@@ -1364,7 +1364,7 @@ function setGenerating(busy) {
   for (const id of ['topic-input', 'need-input', 'generate-topic', 'close-planner', 'start-timer', 'change-topic', 'lesson-back', 'lesson-next', 'build-practice', 'review-lesson', 'adjust-plan']) {
     $(id).disabled = busy;
   }
-  document.querySelectorAll('#stage-choice button, #senior-version button, #reading-grades button, .text-actions button, #trial-picker button, .preset-chip, [name=goal], #plan-form input, #plan-form select, #lesson-form input, #lesson-form textarea, #lesson-form select, #explain-input, #explain-form button, #explain-form input').forEach(b => {
+  document.querySelectorAll('#stage-choice button, #senior-version button, #reading-grades button, .text-actions button, .preset-chip, [name=goal], #plan-form input, #plan-form select, #lesson-form input, #lesson-form textarea, #lesson-form select, #explain-input, #explain-form button, #explain-form input').forEach(b => {
     b.disabled = busy;
   });
   if (!busy) previewPlan();
@@ -1422,8 +1422,7 @@ $('read-direct').onclick = async () => {
       inlineReadingActive = false;
     }
     printTexts(reader, data.preview);
-    const trial=trials.find(t=>t[2]===query);
-    if(trial && data.preview.length && ['auto','academic'].includes(mode))reader.append(selfCheck(trial,data.preview[0]));
+    if(data.preview.some(x=>x.text)) reader.append(selfCheck(data.preview));
     for (const text of data.notes) reader.append(el('p', text));
     syncFlow();
   } catch (e) {
@@ -1728,68 +1727,9 @@ route();
 drawPackHeader();
 syncFlow();
 void fetchRuntime();
-// These are editable starting questions, never fixed answers or test items.
-// id, track, topic, question, two self-check prompts, learning goal
-const trials = [
-  ["qin","junior","秦朝統一與郡縣制度","「車同軌」和「書同文字」分別統一了甚麼？我怎樣把它們和管治聯繫起來？","把兩個動詞附近的名詞分成交通和溝通兩組。","這段能否告訴你實行要多久？",1],
-  ["han","junior","漢武帝與平準政策","為甚麼官府要在不同價錢買入或賣出貨物？我常把買賣方向弄反。","把價錢和官府的動作分兩行配對。","目的和市場實際變化各需要甚麼證據？",2],
-  ["care","junior","北魏鰥寡救助與地方賑恤","北魏下令照顧哪些人？我怎樣分辨朝廷的要求和百姓真正得到的幫助？","先尋找受助者，再圈出描述處境的字。","有沒有寫出實際收到幫助的人數？",0],
-  ["canal","junior","隋代開通濟渠工程與社會動員","百餘萬人開渠代表甚麼規模？只看人數能知道百姓有多辛苦嗎？","分開摘錄人數、來源和任務。","工期和每人負擔有沒有交代？",3],
-  ["sea","junior","唐代對外交通與海路","我讀不懂航線記錄，怎樣知道船先到哪裏、往哪個方向走？","找出起點，把沿途地點按原文次序寫下。","里數和日數分別量度甚麼？",1],
-  ["night","junior","宋代城市與商業","夜市開到甚麼時候？一條街的見聞可以代表整個宋朝嗎？","找出表示時刻和地點的字。","作者寫的是一個地方，還是全國各地？",3],
-  ["farm","junior","元代勸農與農戶生計","我記不住各種農副業。可以按防饑和日常衣食把措施分類嗎？","找出措施旁邊表示目的的字，把相關活動連起來。","有沒有實際收成或收入的記錄？",1],
-  ["river","junior","元代渾河決隄與軍民修治","為甚麼要調派軍士修堤？我怎樣分辨已採取的行動和建議？","先找事件，再圈出表示行動進度的字。","有沒有交代修堤結束時的情況？",0],
-  ["reform","senior","南朝齊梁之際革除弊政","齊梁之際為甚麼要革除舊制？政令能否證明問題已經解決？","把批評舊制和要求行動的字詞分開。","甚麼記錄可以查證政令執行到哪一步？",2],
-  ["talent","senior","隋煬帝訪求人才與入仕","從訪求人才的命令，能否看出當時朝廷重視哪些條件？","圈出每一項資格，分辨對品行和才能的要求。","候選條件能否告訴你實際獲任命者的背景？",0],
-  ["grain","senior","隋末倉儲與饑民救濟","倉庫充裕，為何百姓仍得不到救濟？如何區分官吏的顧慮與制度成效？","依次列出民眾處境、可用資源和官吏行動。","作者交代了哪一層原因？哪一層仍要另查？",2],
-  ["liao","senior","遼代賦稅制度探源","「無所於考」是指甚麼無從查證？能否據此推斷當時沒有登記制度？","先查這四個字前面的主語。","史家查不到某項資料，可以排除哪些說法？",3],
-  ["land","senior","元代土地經理制度與稅收公平","同一項土地政策為何可能減輕不公，亦可能帶來新問題？","把強者與弱者的土地和稅負並列。","文中哪個詞令後果帶有條件？",2],
-  ["ming","senior","明代賦役與一條鞭法","我能看出徵收方式有變，但怎樣判斷農戶的實際負擔有沒有下降？","找出計算和繳納賦役的字詞。","比較改革前後，還缺哪些數量或生活資料？",0],
-  ["republic","senior","辛亥革命與臨時約法","「主權屬於國民全體」可以支持甚麼政治理念？能證明人人都已參政嗎？","找出條文的主體和它所擁有的權利。","要驗證這項權利如何行使，還需哪一類史料？",3]
-];
-function chooseTrial(entry, focus = true) {
-  if (!entry || generatingTopic) return;
-  const [id,stage,topic,need,,,goal] = entry;
-  syllabusView.chooseTrack(stage);
-  $('source-mode').value = 'auto';
-  closeReader();
-  dismissRescue();
-  research.clear();
-  syllabusView.clearPicked();
-  $('topic-status').hidden = true;
-  $('topic-input').value = topic;
-  $('need-input').value = need;
-  document.querySelectorAll('[name=goal]')[goal].checked = true;
-  stageConfirmed = true;
-  syncSourceMode();
-  showCatalogue();
-  syncFlow();
-  $('trial-picker').open = false;
-  if (focus) {
-    $('need-input').focus();
-    $('topic-input').scrollIntoView({block:'center'});
-  }
-}
-function showTrialList(stage) {
-  const list = $('trial-list');
-  for (const b of document.querySelectorAll('[data-trial-filter]')) {
-    b.setAttribute('aria-pressed',String(b.dataset.trialFilter === stage));
-  }
-  list.replaceChildren();
-  for (const entry of trials.filter(t=>stage==='all'||stage===t[1])) {
-    const b = el('button',undefined,'trial-pick');
-    b.type = 'button';
-    b.dataset.trial = entry[0];
-    b.disabled = generatingTopic;
-    b.append(el('small',(entry[1]==='junior'?'初中':'高中')+' · '+entry[2]),el('span',entry[3]));
-    b.onclick = () => chooseTrial(entry);
-    list.append(b);
-  }
-  list.scrollTop = 0;
-}
-function selfCheck(entry,source) {
-  const box=el('section',undefined,'trial-check');
-  box.append(el('strong','讀一讀，自己試答'),el('p',entry[3]),el('p',entry[4]));
+function selfCheck(passages) {
+  const box=el('section',undefined,'reading-check');
+  box.append(el('strong','讀一讀，自己試答'),el('p','哪一句最能幫你解答自己的疑問？'));
   const label=el('label','從上方摘錄連續原字');
   const input=el('input');
   input.maxLength=160;
@@ -1800,7 +1740,7 @@ function selfCheck(entry,source) {
   feedback.setAttribute('aria-live','polite');
   const follow=el('div');
   follow.hidden=true;
-  const reason=el('label','再想一想。'+entry[5]);
+  const reason=el('label','這句話支持甚麼判斷？還有哪些地方需要其他史料印證？');
   const draft=el('textarea');
   draft.rows=3;
   draft.maxLength=800;
@@ -1810,7 +1750,7 @@ function selfCheck(entry,source) {
   input.oninput=()=>{follow.hidden=true;feedback.textContent='修改後請再核對。';};
   b.onclick=()=>{
     const excerpt=input.value.trim();
-    const ok=(excerpt.match(/\p{Script=Han}/gu)||[]).length>=2 && source.text.includes(excerpt);
+    const ok=(excerpt.match(/\p{Script=Han}/gu)||[]).length>=2 && passages.some(x=>x.text?.includes(excerpt));
     follow.hidden=!ok;
     feedback.textContent=ok?'原文中找到這段字。現在用自己的話解釋。':'請從同一段連續摘錄至少兩個中文字，保留原字形和標點。';
     if(ok)draft.focus();
@@ -1818,18 +1758,4 @@ function selfCheck(entry,source) {
   box.append(label,b,feedback,follow);
   return box;
 }
-for (const b of document.querySelectorAll('[data-trial-filter]')) {
-  b.onclick=()=>showTrialList(b.dataset.trialFilter);
-}
-showTrialList('all');
-const sample = new URLSearchParams(location.search).get('sample');
-const example = trials.find(t=>t[0]===sample);
-if (example) {
-  chooseTrial(example,false);
-  const clean=new URL(location.href);
-  clean.searchParams.delete('sample');
-  history.replaceState(null,'',clean);
-} else {
-  if (sample==='all') $('trial-picker').open=true;
-  void restore();
-}
+void restore();

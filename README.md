@@ -1,21 +1,14 @@
 # 小智研習室 · Knowing When Not to Help
 
-[開啟研習室](https://likong709394.github.io/xiaozhi-history-lab/) ｜ [從 15 條問題開始](https://likong709394.github.io/xiaozhi-history-lab/?sample=all) ｜ [填寫試用問卷](https://likong709394.github.io/xiaozhi-history-lab/survey.html) ｜ [研習原站](https://xiaozhi-history-class.workspace-331033.chatgpt.site/)
+[開啟研習室](https://likong709394.github.io/xiaozhi-history-lab/) ｜ [填寫試用問卷](https://likong709394.github.io/xiaozhi-history-lab/survey.html)
 
 香港中學中國歷史科的史料研習網站。學生先寫下讀不懂的地方，再從原文選取證據、解釋自己的判斷。小智會隨着學生的表現調整提示，最後讓學生獨立閱讀另一段材料。
 
 *A Chinese history learning project exploring when a tutor should offer a hint, step back, and let a learner interpret a new source independently.*
 
-## 試一課
+## 開始研習
 
-| 學段 | 可以從哪個問題開始？ |
-| --- | --- |
-| 初中 | [「車同軌」和「書同文字」分別統一了甚麼？](https://likong709394.github.io/xiaozhi-history-lab/?sample=qin) |
-| 初中 | [元代的勸農措施怎樣兼顧防饑和日常衣食？](https://likong709394.github.io/xiaozhi-history-lab/?sample=farm) |
-| 高中 | [隋末倉庫充裕，為何百姓仍得不到救濟？](https://likong709394.github.io/xiaozhi-history-lab/?sample=grain) |
-| 高中 | [齊梁之際的政令能否證明問題已經解決？](https://likong709394.github.io/xiaozhi-history-lab/?sample=reform) |
-
-1. 選擇學段及課題。可以修改預設疑問，也可以自訂課題。
+1. 選擇學段，自行輸入課題和學習難點，或從課程目錄選讀。
 2. 選「站內讀原文」免費試讀及核對摘錄，或選「編寫我的教材」開始 AI 研習。
 3. 寫下理由，再選題數、難度及是否限時。選至少兩道選擇題，體驗由引導過渡到獨立作答。
 4. 根據短答回饋核對原句，分清史料記載、合理推論和仍待查證的部分。
@@ -46,4 +39,4 @@
 
 網頁由 GitHub Pages 提供。史料檢索、模型請求、批改、進度及配額由獨立的伺服器處理。伺服器憑證、學生紀錄、批改準則及研究歸檔不隨前端公開。下載網頁檔案可查看介面，連接教學服務需使用獲授權的已發佈網址。
 
-香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.15
+香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.15.1

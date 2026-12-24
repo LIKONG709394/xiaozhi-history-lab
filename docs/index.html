@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://xiaozhi-trial-feedback.proud-dune-4381.chatgpt.site; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="從 15 條中國歷史問題開始，研讀原文、檢查證據、獨立推論。">
+  <meta name="description" content="選擇中國歷史課題，研讀原文、檢查證據、獨立推論。">
   <title>小智研習室 · 中國歷史</title>
   <link rel="icon" href="./seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js?v=1315a"></script>
+  <script type="module" src="./app.js?v=1315b"></script>
 </head>
 <body data-track="junior" data-view-mode="planner">
   <header class="top">
@@ -18,15 +18,15 @@
         <b class="seal" aria-hidden="true">知</b>
         <span class="brand-text">
           <span class="brand-title">小智研習室</span>
-          <small class="brand-sub">Knowing When Not to Help · V13.15</small>
+          <small class="brand-sub">Knowing When Not to Help · V13.15.1</small>
         </span>
       </a>
       <nav aria-label="主要導覽">
         <a href="#practice">個性化研習</a>
         <a href="#evaluate" title="研究用：檢驗提示時機策略">策略檢驗</a>
-        <a href="./survey.html" target="_blank" rel="noopener noreferrer">試用問卷 ↗</a>
+        <a href="./survey.html" target="_blank" rel="noopener noreferrer">學習回饋 ↗</a>
       </nav>
-      <span id="runtime-pill" class="local">公開測試版</span>
+      <span id="runtime-pill" class="local">連接研習服務中</span>
     </div>
   </header>
 
@@ -88,17 +88,7 @@
             <h2>今天想研究哪段中國歷史？</h2>
             <button type="button" id="close-planner" class="ghost small-btn" hidden>返回當前研習</button>
           </div>
-          <details id="trial-picker" class="trial-picker">
-            <summary>從 15 條問題開始試用 <small>初中 8 條　高中 7 條</small></summary>
-            <p>點選問題會填入課題、難點和建議學段，你可以再修改。選「站內讀原文」免費試答，或按「編寫我的教材」與小智研習。</p>
-            <div class="trial-tabs" role="group" aria-label="篩選試用問題">
-              <button type="button" data-trial-filter="all">全部</button>
-              <button type="button" data-trial-filter="junior">初中</button>
-              <button type="button" data-trial-filter="senior">高中</button>
-            </div>
-            <div id="trial-list" aria-label="試用問題"></div>
-          </details>
-          <p class="start-hint">也可在<a href="#course-shelf">「按課程選讀」</a>選取課題，或自行輸入。</p>
+          <p class="start-hint">輸入你想研習的課題，或在<a href="#course-shelf">「按課程選讀」</a>挑選課題。</p>
           <form id="topic-form" class="planner-form">
             <div id="pilot-message" class="muted notice" hidden></div>
 
@@ -193,7 +183,7 @@
               <small>只想先讀原文？在課題填《書名》，按「站內讀原文」，不使用 AI。</small>
             </div>
             <section id="inline-reader" class="inline-reader" aria-live="polite" hidden></section>
-            <small class="muted privacy-note">公開測試期間，課題、節錄及作答會交由 DeepSeek 處理。請勿填寫姓名、學號或聯絡資料。本分頁以隨機識別碼連接研習服務。伺服器加密暫存進度及閱讀記錄，原站和本頁的進度分開，請留在同一分頁完成。進度在 24 小時未更新後失效。系統會核對此瀏覽器近 24 小時看過的史料，分開記錄新材料和重讀練習。訪客累計共用 150 次 AI 請求，一課會用到多次。</small>
+            <small class="muted privacy-note">使用 AI 研習時，課題、節錄及作答會交由 DeepSeek 處理。請勿填寫姓名、學號或聯絡資料。本分頁以隨機識別碼連接研習服務。伺服器加密暫存進度及閱讀記錄，原站和本頁的進度分開，請留在同一分頁完成。進度在 24 小時未更新後失效。系統會核對此瀏覽器近 24 小時看過的史料，分開記錄新材料和重讀練習。訪客累計共用 150 次 AI 請求，一課會用到多次。</small>
           </form>
         </div>
 
@@ -426,7 +416,7 @@
             </section>
 
             <section class="card settings">
-              <h3>練習進度</h3><a href="./survey.html" target="_blank" rel="noopener noreferrer">分享這一課的試用感受 ↗</a>
+              <h3>練習進度</h3><a href="./survey.html" target="_blank" rel="noopener noreferrer">分享這一課的學習感受 ↗</a>
               <p class="muted" id="session-status"></p>
               <div class="actions">
                 <button id="restart">重做本組題目</button>
@@ -532,7 +522,7 @@
 
   <footer>
     <span>小智研習室 · Knowing When Not to Help</span>
-    <span><a href="https://xiaozhi-history-class.workspace-331033.chatgpt.site/?sample=all" target="_blank" rel="noopener noreferrer">研習原站</a>　<a href="https://github.com/LIKONG709394/xiaozhi-history-lab" target="_blank" rel="noopener noreferrer">GitHub 專案</a></span>
+    <span><a href="https://github.com/LIKONG709394/xiaozhi-history-lab" target="_blank" rel="noopener noreferrer">GitHub 專案</a></span>
   </footer>
 </body>
 </html>
