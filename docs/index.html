@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://xiaozhi-history-class.workspace-331033.chatgpt.site; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="從 15 條中國歷史問題開始，研讀原文、檢查證據、獨立推論。">
+  <title>小智研習室 · 中國歷史</title>
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-track="junior" data-view-mode="planner">
+  <header class="top">
+    <div class="bar">
+      <a href="#practice" class="brand">
+        <b class="seal" aria-hidden="true">知</b>
+        <span class="brand-text">
+          <span class="brand-title">小智研習室</span>
+          <small class="brand-sub">Knowing When Not to Help · V13.14</small>
+        </span>
+      </a>
+      <nav aria-label="主要導覽">
+        <a href="#practice">個性化研習</a>
+        <a href="#evaluate" title="研究用：檢驗提示時機策略">策略檢驗（研究用）</a>
+      </nav>
+      <span id="runtime-pill" class="local">公開測試版</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="practice" class="view">
+      <div class="banner">
+        <div class="banner-copy">
+          <p class="overline"><span id="banner-overline">小智研習室</span> <i></i> <span id="banner-era">香港中學中國歷史科</span></p>
+          <h1 id="banner-title">從史料讀懂中國歷史</h1>
+          <p id="banner-subtitle">先理清時代背景，再讀原文、找證據，最後用自己的話解釋。</p>
+          <div id="hero-progress-row" class="hero-progress-row" hidden>
+            <span id="hero-progress-text" class="hero-progress-label">本組進度 0 / 3 題</span>
+            <progress id="hero-progress" class="hero-progress" value="0" max="3"></progress>
+          </div>
+        </div>
+      </div>
+
+      <div id="flow-rail" class="flow-rail" aria-label="學習進度">
+        <span id="flow-track" class="flow-track">初中 · 導學模式</span>
+        <ol class="flow-steps">
+          <li data-step="1">選階段</li>
+          <li data-step="2">選課題</li>
+          <li data-step="3">讀原文</li>
+          <li data-step="4">練習</li>
+        </ol>
+        <span id="tutor-status" class="tutor-status" data-state="idle" role="status" aria-live="polite">小智：先選學習階段</span>
+      </div>
+
+      <section id="active-demand-bar" class="card demand-summary" hidden aria-label="當前定制需求">
+        <div class="demand-meta">
+          <span class="eyebrow">本次研習</span>
+          <div class="demand-tags">
+            <span id="summary-topic" class="tag"></span>
+            <span id="summary-goal" class="tag gold-tag"></span>
+            <span id="summary-need" class="muted"></span>
+          </div>
+        </div>
+        <div class="actions no-top">
+          <button type="button" id="adjust-plan">重新選擇題數與難度</button>
+          <button type="button" id="regenerate-same" class="ghost">按相同設定換題</button>
+          <button type="button" id="reopen-planner" class="primary">更換專題</button>
+        </div>
+      </section>
+
+      <section id="planner-card" class="planner-spread" aria-label="規劃研習">
+        <div id="stage-choice" class="stage-choice" role="group" aria-label="選擇學習階段">
+          <button type="button" class="stage-card" data-stage="junior" aria-pressed="true">
+            <strong>初中 · 導學模式</strong>
+            <span>中一至中三：分步引導，題型跟校內測考</span>
+          </button>
+          <button type="button" class="stage-card" data-stage="senior" aria-pressed="false">
+            <strong>高中 · 文憑試模式</strong>
+            <span>中四至中六：資料回應題、論述題，按評分層次作答</span>
+          </button>
+        </div>
+
+        <div class="card planner-card">
+          <div class="sectionhead">
+            <h2>今天想研究哪段中國歷史？</h2>
+            <button type="button" id="close-planner" class="ghost small-btn" hidden>返回當前研習</button>
+          </div>
+          <details id="trial-picker" class="trial-picker">
+            <summary>從 15 條問題開始試用 <small>初中 8 條　高中 7 條</small></summary>
+            <p>點選問題會填入課題、難點和建議學段，你可以再修改。選「站內讀原文」免費試答，或按「編寫我的教材」與小智研習。</p>
+            <div class="trial-tabs" role="group" aria-label="篩選試用問題">
+              <button type="button" data-trial-filter="all">全部</button>
+              <button type="button" data-trial-filter="junior">初中</button>
+              <button type="button" data-trial-filter="senior">高中</button>
+            </div>
+            <div id="trial-list" aria-label="試用問題"></div>
+          </details>
+          <p class="start-hint">也可在<a href="#course-shelf">「按課程選讀」</a>選取課題，或自行輸入。</p>
+          <form id="topic-form" class="planner-form">
+            <div id="pilot-message" class="muted notice" hidden></div>
+
+            <div class="planner-field">
+              <label for="topic-input">中國歷史課題</label>
+              <small id="track-note" class="track-note">初中導學 · 先找細節，再用自己的話解釋</small>
+              <input id="topic-input" type="text" minlength="2" maxlength="80" required placeholder="例如諸葛亮《前出師表》的用人主張" autocomplete="off">
+            </div>
+
+            <div class="planner-field">
+              <label for="need-input">你遇到甚麼困難？</label>
+              <textarea id="need-input" required minlength="2" rows="2" maxlength="240" placeholder="例如：我知道諸葛亮重視用人，卻不知道怎樣從原文找出他選人的準則。"></textarea>
+            </div>
+
+            <div class="planner-field">
+              <span class="field-title">這一課想練習甚麼？</span>
+              <div id="goal-group" class="goal-grid" role="radiogroup" aria-label="學習目標">
+                <label class="goal-pill"><input type="radio" name="goal" value="史料證據推論" checked>
+                  <strong>找證據</strong>
+                  <small>從原文找出支持看法的細節</small>
+                </label>
+                <label class="goal-pill"><input type="radio" name="goal" value="初學概念梳理">
+                  <strong>理清概念</strong>
+                  <small>弄清名詞、背景與關係</small>
+                </label>
+                <label class="goal-pill"><input type="radio" name="goal" value="因果與影響辨析">
+                  <strong>分析因果</strong>
+                  <small>分辨起因、影響與限制</small>
+                </label>
+                <label class="goal-pill"><input type="radio" name="goal" value="易混淆迷思突破">
+                  <strong>辨別誤解</strong>
+                  <small>分清史料所見和推測</small>
+                </label>
+              </div>
+            </div>
+
+            <details id="advanced-options" class="advanced planner-field">
+              <summary>進階選項：史料來源、專業史料館（一般毋須更改）</summary>
+              <label for="source-mode">史料來源</label>
+              <select id="source-mode">
+                <option value="auto">學術庫優先 · 缺原卷時查補充轉錄</option>
+                <option value="academic">只查專業底本 · 學術庫及政府原文</option>
+                <option value="discover">補充選材 · 中文維基文庫（選用）</option>
+                <option id="selected-mode" value="selected" disabled hidden>館內選段 · 使用下方兩段原文</option>
+                <option value="provided">自備史料 · 使用課本或老師指定的篇章</option>
+              </select>
+              <p id="source-note" class="muted"></p>
+              <div id="source-shelf" hidden></div>
+              <details id="library-box">
+                <summary>專業史料館 · 搜書、查原卷與選段</summary>
+                <fieldset id="research">
+                  <legend>跨庫檢索</legend>
+                  <p>想直接閱讀，可在課題欄填《書名》並按「站內讀原文」。這裏可另查卷次、關鍵詞或自己選段。</p>
+                  <p id="holdings">查書名、作者或國家珍貴古籍名錄編號，支援繁簡字。</p>
+                  <div class="search-row">
+                    <input type="search" id="book-query" maxlength="80" aria-label="書名、作者或關鍵詞" placeholder="例如 嶺外代答、曹瞞傳、玄奘" autocomplete="off">
+                    <button type="button" id="find-books" class="primary small-btn">查書目</button>
+                  </div>
+                  <div class="search-row">
+                    <button type="button" id="find-cbeta" class="ghost small-btn">查佛典全文</button>
+                    <button type="button" id="find-grs" class="ghost small-btn">查香港檔案</button>
+                    <button type="button" id="stop-search" class="ghost small-btn" hidden>取消查詢</button>
+                  </div>
+                  <p class="search-help">書目由研習室查詢。佛典全文及香港檔案會將關鍵詞送往相應資料庫，請勿輸入個人資料。</p>
+                  <p id="research-status" role="status"></p>
+                  <div id="research-results"></div>
+                </fieldset>
+                <h3>其他館藏入口</h3>
+                <p>以下是選讀線索。僅有目錄、限制存取或未確認可轉載的影像，不會當作原文展示。</p>
+                <div id="library-list"></div>
+                <p>國圖連線不穩時，請到<a href="https://www.nlc.cn/pcab/" target="_blank" rel="noopener noreferrer">中國古籍保護網 ↗</a>選「中華古籍資源庫」。</p>
+                <button type="button" id="use-excerpts" class="ghost small-btn">我已找到原文，填寫兩段節錄</button>
+              </details>
+            </details>
+
+            <fieldset id="manual-sources" class="planner-field" hidden disabled>
+              <legend>自備史料</legend>
+              <p class="muted">貼上與中國史課題相關、你有權使用的短節錄。小智會照錄，無法核實版本。請勿填寫個人資料。</p>
+              <label for="source-title-1">甲 · 教學用　書名及篇章</label>
+              <input id="source-title-1" required minlength="2" maxlength="120">
+              <label for="source-text-1">甲 · 原文（10–800 字）</label>
+              <textarea id="source-text-1" rows="3" required minlength="10" maxlength="800"></textarea>
+              <label for="source-title-2">乙 · 獨立練習用　書名及篇章</label>
+              <input id="source-title-2" required minlength="2" maxlength="120">
+              <label for="source-text-2">乙 · 另一段原文（10–800 字）</label>
+              <textarea id="source-text-2" rows="3" required minlength="10" maxlength="800"></textarea>
+            </fieldset>
+
+            <div class="planner-submit">
+              <button class="primary large-btn" id="generate-topic">編寫我的教材</button>
+              <button type="button" class="ghost" id="read-direct">站內讀原文</button>
+              <small>只想先讀原文？在課題填《書名》，按「站內讀原文」，不使用 AI。</small>
+            </div>
+            <section id="inline-reader" class="inline-reader" aria-live="polite" hidden></section>
+            <small class="muted privacy-note">公開測試期間，課題、節錄及作答會交由 DeepSeek 處理。請勿填寫姓名、學號或聯絡資料。本分頁以隨機識別碼連接研習服務。伺服器加密暫存進度及閱讀記錄，原站和本頁的進度分開，請留在同一分頁完成。進度在 24 小時未更新後失效。系統會核對此瀏覽器近 24 小時看過的史料，分開記錄新材料和重讀練習。訪客累計共用 150 次 AI 請求，一課會用到多次。</small>
+          </form>
+        </div>
+
+        <aside id="course-shelf" class="card bookshelf" aria-label="按課程選讀">
+          <div class="bookshelf-head">
+            <span class="eyebrow">香港中學 · 中國歷史科</span>
+            <h2>按課程選讀</h2>
+            <p class="muted" id="bookshelf-intro"></p>
+            <div id="senior-version" class="reading-grades" role="group" aria-label="選擇高中課程版本" hidden></div>
+            <div id="reading-grades" class="reading-grades" role="group" aria-label="篩選範圍"></div>
+          </div>
+          <div class="bookshelf-scroll">
+            <div id="stage-exam"></div>
+            <div id="source-topics"></div>
+            <div class="edb-links" id="edb-directory"></div>
+            <details id="rules-box">
+              <summary>小智怎樣核對史料？</summary>
+              <p>「站內讀原文」優先查漢籍庫或 CBETA。沒指定卷次時，會依次試讀首三卷及中、末卷，跳過目錄和編號清單，優先選取連續的較長段落。缺卷時可讀同名的補充轉錄，包括中文維基文庫的固定版本節錄。未指定卷次時亦可試讀殆知閣古籍短摘；該庫多為簡體轉錄，字形未必同底本，僅供閱讀。近似書名不會代替原書。若只想讀學術庫及政府資料，可選「只查專業底本」。</p>
+              <p>補充轉錄須在篇頁或直接列出該卷的總目找到 PD-old 公有領域標記。請留意版本、異文和原書與後人校注的分別。節錄供閱讀，不代表全書。教材只用已取得的材料，AI 不得補寫原文。切題段落不足時，會暫停出題。</p>
+              <h3>給 AI 的選材指示</h3>
+              <ol id="source-rules"></ol>
+              <p>數碼版本可能有異文，節錄亦可能只含部分句子。請對照原頁判斷史料的背景和立場。自備材料由你核實，AI 解說只供參考。</p>
+            </details>
+          </div>
+        </aside>
+      </section>
+
+      <section id="lesson-panel" class="card lesson" hidden>
+        <div class="sectionhead">
+          <div>
+            <span class="eyebrow">研習筆記 · AI 講解</span>
+            <h2 id="lesson-title"></h2>
+          </div>
+          <button id="change-topic" class="ghost small-btn">更換專題</button>
+        </div>
+        <ol id="lesson-path" aria-label="學習步驟"></ol>
+        <div id="lesson-content" tabindex="-1"></div>
+        <details id="lesson-help" class="lesson-help">
+          <summary>卡在哪一步？向小智提問</summary>
+          <form id="explain-form" class="planner-field">
+            <fieldset class="reading-needs">
+              <legend class="field-title">哪一項最像你現在的情況？</legend>
+              <div class="goal-grid">
+                <label class="goal-pill"><input type="radio" name="reading-need" value="auto" checked><strong>還說不清</strong><small>讓小智幫我找出第一步</small></label>
+                <label class="goal-pill"><input type="radio" name="reading-need" value="word"><strong>字詞看不懂</strong><small>有一個字或詞不明白</small></label>
+                <label class="goal-pill"><input type="radio" name="reading-need" value="sentence"><strong>整句讀不通</strong><small>字都認得，連起來卻不懂</small></label>
+                <label class="goal-pill"><input type="radio" name="reading-need" value="reason"><strong>不知怎樣推論</strong><small>讀懂了，卻不知能說明甚麼</small></label>
+              </div>
+            </fieldset>
+            <label for="explain-input">你想問哪個字、哪一句，或哪個想法？</label>
+            <small class="quote-tip" id="reading-tip">可以只貼原詞，也可以把它放在「」內再寫疑問。</small>
+            <textarea id="explain-input" rows="2" maxlength="400" required minlength="1" aria-describedby="reading-tip" placeholder="我讀到「……」，但不明白……"></textarea>
+            <div class="reading-actions">
+              <button id="explain-submit">帶我讀第一步</button>
+              <button type="button" id="ask-first" class="ghost small-btn" hidden>帶入摘錄</button>
+              <button type="button" id="ask-second" class="ghost small-btn" hidden>帶入乙段摘錄</button>
+            </div>
+          </form>
+          <div id="explain-reply" aria-live="polite"></div>
+        </details>
+        <form id="lesson-form" class="planner-form">
+          <div id="quote-field" class="planner-field" hidden>
+            <label for="quote-input">哪句話最能支持你的看法？</label>
+            <small class="quote-tip">提示：可直接反白選取上方原文自動填入</small>
+            <input id="quote-input" maxlength="160" placeholder="選取上文的字句，或照原文輸入至少兩字">
+          </div>
+          <div id="parallel-field" class="planner-field" hidden>
+            <label for="parallel-input">乙段哪幾個字可用來對照？</label>
+            <input id="parallel-input" maxlength="160" placeholder="從乙段另選至少兩個原字">
+          </div>
+          <div id="reflection-field" class="planner-field" hidden>
+            <ol id="reasoning-path" hidden aria-label="小結檢核"></ol>
+            <div id="coach-note" class="guiding-callout" hidden aria-live="polite"></div>
+            <label id="check-label" for="lesson-summary"></label>
+            <p id="premise-note" class="muted">用到課外知識時，先分清原文寫了甚麼。未能核實的想法可以當作假設，說明在甚麼條件下可能出現甚麼結果，以及原因。只靠原文已能解答時，毋須另加假設。</p>
+            <textarea aria-describedby="premise-note" id="lesson-summary" rows="3" maxlength="300" placeholder="原文記下……。我由此推想……，因為……。單靠這段記載，還不能確定……。"></textarea>
+            <label for="confidence">你現在有多大把握？</label>
+            <select id="confidence"><option>仍需示範</option><option selected>大致明白</option><option>能獨立解釋</option></select>
+          </div>
+          <div class="actions">
+            <button type="button" class="ghost" id="lesson-back">上一步</button>
+            <button type="submit" id="demo" class="ghost" hidden>先看示範（記作仍需協助）</button>
+            <button class="primary" id="lesson-next">繼續</button>
+          </div>
+        </form>
+        <form id="plan-form" class="settings" hidden>
+          <div class="plan-grid">
+            <label>總題數（1–10）<input id="total" type="number" min="1" max="10" value="3" required></label>
+            <label>其中選擇題數目<input id="mc-count" type="number" min="0" max="3" value="2" required></label>
+            <label>難度<select id="difficulty">
+              <option value="basic">基礎 · 找出明示資料</option>
+              <option value="standard" selected>進階 · 連結證據與推論</option>
+              <option value="challenge">挑戰 · 評析史料局限</option>
+            </select></label>
+            <label>作答方式<select id="timing"><option value="free">不限時</option><option value="timed">全組限時</option></select></label>
+            <label id="minute-field" hidden>全組時限（分鐘）<input id="minutes" type="number" min="1" max="180" required value="10" disabled></label>
+          </div>
+          <p id="plan-preview" class="notice" aria-live="polite"></p>
+          <p class="muted">餘下題目為史料短答。混合題組的首道短答須對讀甲、乙兩段原文。題目按課後小結及掌握程度編寫，每三題分一批生成。限時練習按「開始計時」才起計，切頁及重新整理不會暫停。</p>
+          <div class="actions">
+            <button type="button" id="review-lesson">重溫教材</button>
+            <button class="primary" id="build-practice">按我的設定出題</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="ready-panel" class="card lesson" hidden>
+        <span class="eyebrow">題組已備妥</span>
+        <h2 id="ready-title"></h2>
+        <p>倒數結束後不能再提交或求助。未完成的草稿仍可在本頁查看。</p>
+        <button id="start-timer" class="primary">開始計時</button>
+      </section>
+
+      <div class="actions no-top">
+        <p id="topic-status" role="status" class="notice" hidden></p>
+        <button type="button" id="cancel-topic" hidden>取消生成</button>
+      </div>
+      <aside id="source-recovery" class="card" aria-live="polite" hidden></aside>
+
+      <div id="workspace-area" hidden>
+        <div id="practice-clock" class="card" hidden><strong id="time-left" role="timer"></strong><span id="time-note"></span></div>
+        <details id="study-guide" class="card guide-card"><summary>重溫概念與研讀方法</summary>
+          <div class="labelrow">
+            <span class="tag seal-tag">AI 教材摘要</span>
+            <span id="guide-meta" class="muted"></span>
+          </div>
+          <div id="guide-diagnosis" class="diagnosis-box" hidden></div>
+          <p id="guide-overview" class="guide-overview"></p>
+          <div id="guide-concepts" class="concept-grid" hidden></div>
+          <ul id="guide-points" class="guide-points"></ul>
+        </details>
+
+        <div class="layout">
+          <div class="main-column">
+            <article class="card reading">
+              <div class="labelrow">
+                <span id="topic" class="tag"></span>
+                <span id="counter" class="counter-pill"></span>
+              </div>
+              <div id="hint-ladder" class="hint-ladder" aria-label="提示階梯狀態"></div>
+              <h2 id="task-title"></h2>
+              <div class="source-box">
+                <span id="task-caption" class="source-caption">史料原文節錄</span>
+                <blockquote id="passage"></blockquote>
+                <div id="task-source"></div>
+                <div id="comparison-panel" hidden>
+                  <span class="source-caption" id="comparison-caption"></span>
+                  <blockquote id="comparison-passage"></blockquote>
+                  <div id="comparison-source"></div>
+                </div>
+              </div>
+
+              <div id="mc-zone">
+                <form id="exercise">
+                  <fieldset id="answers">
+                    <legend id="question"></legend>
+                    <div id="options"></div>
+                    <div id="transfer-fields" class="planner-field" hidden>
+                      <strong>獨立遷移 · 先找證據，再說理由</strong>
+                      <small class="quote-tip">提示：可直接反白選取上方原文自動填入關鍵字句</small>
+                      <label for="transfer-quote">原文明載 · 逐字摘錄關鍵字句</label>
+                      <input id="transfer-quote" maxlength="160" placeholder="照錄原文至少兩個字">
+                      <label for="transfer-reason">我的推論 · 這些字句為甚麼支持你的選擇？</label>
+                      <textarea id="transfer-reason" rows="2" maxlength="240" placeholder="說明這處細節怎樣支持你的選擇。若有尚待查證之處，請一併指出。"></textarea>
+                      <label for="transfer-confidence">你有多大把握？</label>
+                      <select id="transfer-confidence"><option value="">請選擇</option><option>有把握</option><option>不確定</option><option>猜測</option></select>
+                      <small>首次作答會保留。重試可完成練習，另行記錄。</small>
+                    </div>
+                  </fieldset>
+                  <div class="actions">
+                    <button class="primary" id="submit">提交選擇</button>
+                    <button type="button" id="help">給我提示</button>
+                    <button type="button" id="next" class="accent-btn" hidden>進入下一題 →</button>
+                  </div>
+                </form>
+                <div id="feedback" role="status" class="notice">選出最符合材料證據的一項。</div>
+                <div id="explanation" class="explanation-area"></div>
+              </div>
+
+              <div id="short-zone" hidden>
+                <p id="short-question" class="short-question"></p>
+                <p class="dse-levels">文憑試評分層次：① 引用資料　② 援引史實（註明是背景知識）　③ 分析評價</p>
+                <div id="short-hints" class="short-hints" hidden></div>
+                <p id="short-info" class="muted">每次 4–800 字，最多 20 次批改。需要方向時可按「給我構思提示」。</p>
+                <form id="short-form" class="short-form">
+                  <label for="short-input" class="sr-only">你的史料短答作答</label>
+                  <textarea id="short-input" aria-describedby="short-info" rows="4" maxlength="800" placeholder="先寫「原文記下……」，再解釋「我據此推論……，因為……」。若用課外假設，請說明成立條件和仍須查證之處。"></textarea>
+                  <div class="short-toolbar">
+                    <span id="short-count" class="muted-mini">0 / 800 字</span>
+                    <div class="actions no-top">
+                      <button type="button" id="short-help">給我構思提示</button>
+                      <button class="primary" id="short-submit">提交作答 · 循證點評</button>
+                      <button type="button" id="short-unlock" class="ghost" hidden>完成嘗試並對照參考解析</button>
+                      <button type="button" id="short-next" class="accent-btn" hidden>進入下一題 →</button>
+                    </div>
+                  </div>
+                </form>
+                <div id="short-review" class="short-review" hidden></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="side-column">
+            <section class="card">
+              <div class="sectionhead">
+                <h3>本次練習</h3>
+                <span class="muted-mini">點擊切換</span>
+              </div>
+              <div id="contents" class="task-list"></div>
+            </section>
+
+            <section id="tutor-panel" class="card tutor-card" aria-label="小智引導互動">
+              <div class="sectionhead tutor-head">
+                <div>
+                  <div class="eyebrow-row">
+                    <span class="eyebrow">蘇格拉底導師</span>
+                    <span id="tutor-stage-badge" class="tag">引導模式 · 先試後問</span>
+                  </div>
+                  <h3>與小智研討本題史料</h3>
+                </div>
+                <button type="button" id="tutor-clear" class="small-btn" hidden>清空對話</button>
+              </div>
+              <div id="tutor-log" class="tutor-log" role="log" aria-live="polite"></div>
+              <div id="tutor-suggestions" class="chips tutor-chips"></div>
+              <form id="tutor-form" class="tutor-form">
+                <label for="tutor-input" class="sr-only">向小智提問</label>
+                <input id="tutor-input" type="text" maxlength="400" aria-label="向小智提問" placeholder="提問史料詞語、驗證推論或追問背景…" autocomplete="off">
+                <button class="primary" id="tutor-send">發送</button>
+              </form>
+            </section>
+
+            <section class="card settings">
+              <h3>練習進度</h3>
+              <p class="muted" id="session-status"></p>
+              <div class="actions">
+                <button id="restart">重做本組題目</button>
+              </div>
+              <details class="research-settings">
+                <summary>研究設定（一般毋須更改）</summary>
+                <p class="settings-hint">出題、短答批改與對話由對話模型負責；選擇題「何時留白等待、何時給線索」由下方策略與決定者嚴格執行。</p>
+                <label>提示策略
+                  <select id="mode">
+                    <option value="adaptive">自適應提示（重犯同錯自動給線索）</option>
+                    <option value="request">只在求助時提示（純主動求助）</option>
+                  </select>
+                </label>
+                <label>選擇題提示決定者
+                  <select id="engine">
+                    <option value="rule">規則引擎</option>
+                    <option value="builtin" selected>內置 MLP</option>
+                  </select>
+                </label>
+                <div class="actions">
+                  <button id="export-session" disabled>匯出研習紀錄 JSON</button>
+                </div>
+              </details>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <p class="source">史料原文與 AI 講解分開呈現。請核對篇章、版本和上下文，再作判斷。</p>
+    </section>
+
+    <section id="evaluate" class="view" hidden>
+      <div class="pagehead">
+        <p class="overline">動態題組提示時機驗證</p>
+        <h1>動態策略檢驗台</h1>
+        <p>直接針對剛才本次練習的選擇題，回放六類作答腳本，檢驗提示時機引擎的一致性。</p>
+      </div>
+
+      <section id="eval-empty" class="card empty-card">
+        <h2>本次尚無可檢驗的選擇題</h2>
+        <p class="muted">完成教材後，請選擇至少一道選擇題。純短答練習不設時機回放。</p>
+        <div class="actions">
+          <button type="button" id="go-practice" class="primary">返回個性化研習 →</button>
+        </div>
+      </section>
+
+      <div id="eval-workspace" hidden>
+        <div class="eval-layout">
+          <article class="card setup">
+            <div class="eyebrow-row">
+              <span class="eyebrow">當前受測動態題組</span>
+              <span id="eval-pack-title" class="tag"></span>
+            </div>
+            <h2>執行回放作答過程</h2>
+            <div class="fields">
+              <label>受測時機引擎
+                <select id="eval-engine">
+                  <option value="rule">規則引擎</option>
+                  <option value="builtin" selected>內置 MLP</option>
+                </select>
+              </label>
+              <label>動態測試範圍
+                <select id="scope">
+                  <option value="all">本組全部動態選擇題 · 全腳本回放</option>
+                  <option value="first">首道動態題 · 六類腳本（12 回合）</option>
+                  <option value="small">首道動態題連續同錯 · 快速對比（2 回合）</option>
+                </select>
+              </label>
+            </div>
+            <p id="estimate" class="muted"></p>
+            <div class="actions">
+              <button id="run" class="primary">開始動態檢驗</button>
+              <button id="stop" class="danger-btn" hidden>停止請求</button>
+              <button id="export-report" disabled>匯出動態檢驗 JSON</button>
+            </div>
+            <p id="progress" role="status" class="notice">尚未執行。</p>
+          </article>
+          <aside class="card definition">
+            <h3>動態檢驗原理</h3>
+            <p>每道現場生成的選擇題均自動配對 6 類模擬考生行為（首次答對、錯後自改、連續同錯、交替錯項、錯後求助、超出二級上限）× 2 種策略。</p>
+            <p>對照每一步預期的提示時機與實際結果。這項檢驗只反映策略是否一致。</p>
+          </aside>
+        </div>
+
+        <section class="card result">
+          <div class="sectionhead">
+            <h2>動態檢驗指標總覽</h2>
+            <span id="result-type" class="tag">待執行</span>
+          </div>
+          <div id="stats" class="metrics"></div>
+          <p id="policy-totals" class="detail-note"></p>
+          <div class="sectionhead">
+            <h3>逐回合事件對照紀錄</h3>
+            <label class="filter"><input type="checkbox" id="fail-only"> 只顯示異常回合</label>
+          </div>
+          <div id="runs" class="runs">
+            <p class="muted">執行檢驗後，可展開任一回合查看每步預期與實際決定。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>小智研習室 · Knowing When Not to Help</span>
+    <span><a href="https://xiaozhi-history-class.workspace-331033.chatgpt.site/?sample=all" target="_blank" rel="noopener noreferrer">研習原站</a>　<a href="https://github.com/LIKONG709394/xiaozhi-history-lab" target="_blank" rel="noopener noreferrer">GitHub 專案</a></span>
+  </footer>
+</body>
+</html>
