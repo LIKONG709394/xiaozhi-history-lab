@@ -1,6 +1,6 @@
 # 小智研習室 · Knowing When Not to Help
 
-[開啟研習室](https://likong709394.github.io/xiaozhi-history-lab/) ｜ [從 15 條問題開始](https://likong709394.github.io/xiaozhi-history-lab/?sample=all) ｜ [研習原站](https://xiaozhi-history-class.workspace-331033.chatgpt.site/)
+[開啟研習室](https://likong709394.github.io/xiaozhi-history-lab/) ｜ [從 15 條問題開始](https://likong709394.github.io/xiaozhi-history-lab/?sample=all) ｜ [填寫試用問卷](https://likong709394.github.io/xiaozhi-history-lab/survey.html) ｜ [研習原站](https://xiaozhi-history-class.workspace-331033.chatgpt.site/)
 
 香港中學中國歷史科的史料研習網站。學生先寫下讀不懂的地方，再從原文選取證據、解釋自己的判斷。小智會隨着學生的表現調整提示，最後讓學生獨立閱讀另一段材料。
 
@@ -20,6 +20,10 @@
 3. 寫下理由，再選題數、難度及是否限時。選至少兩道選擇題，體驗由引導過渡到獨立作答。
 4. 根據短答回饋核對原句，分清史料記載、合理推論和仍待查證的部分。
 
+## 試用後分享經驗
+
+[不記名試用問卷](https://likong709394.github.io/xiaozhi-history-lab/survey.html)約需 3 分鐘。即使中途遇到問題，也可以回報操作步驟、提示是否太早、是否過早揭示答案，以及沒有提示時能否獨立判斷。回覆由獨立服務接收，與研習記錄分開，不交給 DeepSeek。請勿在 GitHub 留下作答紀錄或個人資料。
+
 ## 公開試用
 
 - 全站累計共用 150 次 AI 請求，每課可能使用多次。站內試讀及摘錄核對不扣 AI 額度。
@@ -37,8 +41,9 @@
 | [syllabus-view.js](docs/syllabus-view.js) | 初中及高中課程選讀 |
 | [research.js](docs/research.js) | 史料館與站內閱讀 |
 | [evaluate-view.js](docs/evaluate-view.js) | 提示時機策略檢驗 |
+| [survey.js](docs/survey.js) | 試用回饋、故障分支及獨立判斷情境題 |
 | [service.js](docs/service.js) | 連接原有研習服務，使用獨立分頁識別碼 |
 
 網頁由 GitHub Pages 提供。史料檢索、模型請求、批改、進度及配額由獨立的伺服器處理。伺服器憑證、學生紀錄、批改準則及研究歸檔不隨前端公開。下載網頁檔案可查看介面，連接教學服務需使用獲授權的已發佈網址。
 
-香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.14
+香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.15

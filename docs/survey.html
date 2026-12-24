@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://xiaozhi-trial-feedback.proud-dune-4381.chatgpt.site; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>試用問卷 · 小智研習室</title>
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./survey.css">
+  <script type="module" src="./survey.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="./"><img src="./seal.svg" width="36" height="36" alt="">小智研習室</a><a href="./?sample=all">返回研習室 ↗</a></div></header>
+  <main class="wrap">
+    <p class="eyebrow">中國歷史科　／　公開試用</p>
+    <h1>這次研習，你覺得怎樣？</h1>
+    <p class="intro">約 3 分鐘。即使中途遇到問題，未能完成一課，也歡迎告訴我們。</p>
+    <form id="trial" autocomplete="off" novalidate>
+      <ol aria-label="問卷進度"><li aria-current="step">01　試用情況</li><li>02　學習體驗</li><li>03　使用感受</li></ol>
+      <section id="part0">
+        <h2 tabindex="-1">你試了哪些功能？</h2>
+        <div class="notice">
+          <p>回覆供畢業設計團隊改善系統及分析試用情況。自願參與，不計分，不扣 AI 額度。請勿填寫姓名、學號、學校或聯絡資料。</p>
+          <p>問卷與研習記錄分開儲存，不會交給 DeepSeek。送出前可隨時關閉。提交後因不記名，難以按個人要求找回。超過 90 天的回覆會在下次收件時清理。</p>
+          <label class="agree"><input type="checkbox" name="consent" required>我已閱讀以上說明，並自願提供回饋。</label>
+        </div>
+        <div id="context"></div>
+        <div id="bug" hidden><h3>最影響你的一次情況</h3></div>
+      </section>
+      <section id="part1" hidden>
+        <h2 tabindex="-1">小智何時應該幫忙？</h2>
+        <div id="help"></div>
+        <div id="case"><h3>試看另一個情境 <small>選答 · 不計分</small></h3>
+          <p>假設你只讀到一份命令，要求各縣開倉賑災，沒有其他執行紀錄。這是模擬情境，並非古籍引文。</p>
+        </div>
+      </section>
+      <section id="part2" hidden>
+        <h2 tabindex="-1">操作起來感覺如何？</h2>
+        <div id="experience"></div>
+        <p class="privacy">送出前請再檢查留言，不要留下個人資料。若不想參與，可直接關閉本頁。</p>
+      </section>
+      <p role="alert" id="status"></p>
+      <div id="controls"><button type="button" class="back" hidden>上一步</button><button type="submit" class="go">下一步　→</button></div>
+    </form>
+    <noscript>請啟用 JavaScript 才能填寫問卷。</noscript>
+    <section id="thanks" hidden>
+      <h2 tabindex="-1">謝謝你分享試用經驗。</h2><p id="receipt"></p><a href="./?sample=all">返回研習室 →</a>
+    </section>
+  </main>
+  <footer class="wrap">小智研習室　／　Knowing When Not to Help</footer>
+</body>
+</html>

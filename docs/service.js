@@ -1,7 +1,6 @@
 // One random, anonymous id per tab. It never goes in a URL or an export.
-const service='https://xiaozhi-history-class.workspace-331033.chatgpt.site';
-const key='xiaozhi-history-lab:visit:v1';
-function visitId(){
+const service='https://xiaozhi-trial-feedback.proud-dune-4381.chatgpt.site';
+function visitId(key){
   const generated=crypto.randomUUID();
   try{
     const previous=sessionStorage.getItem(key);
@@ -10,14 +9,16 @@ function visitId(){
   }catch{/* Storage disabled: keep this page in memory only. */}
   return generated;
 }
-const visit=visitId();
+const visit=visitId(location.pathname.endsWith('/survey.html')?'xiaozhi:anonymous-feedback:1':'xiaozhi-history-lab:visit:v1');
 
 export async function callService(name,options={}){
   if(!/^[a-z-]+$/.test(name))throw Error('無效的研習操作。');
   const headers=new Headers(options.headers);
   headers.set('X-Xiaozhi-Visit',visit);
   try {
-    const response=await fetch(service+'/api/'+name,{...options,headers,credentials:'omit',
+    const timeout=AbortSignal.timeout(name==='runtime'?22000:290000);
+    const signal=options.signal?(AbortSignal.any?AbortSignal.any([options.signal,timeout]):options.signal):timeout;
+    const response=await fetch(service+'/api/'+name,{...options,signal,headers,credentials:'omit',
       mode:'cors',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
     if(response.headers.get('content-type')?.includes('application/json'))return response;
   } catch(error) {
