@@ -1,4 +1,4 @@
-import {callService} from './service.js?v=1315a';
+import {callService} from './service.js?v=1315c';
 const $=s=>document.querySelector(s), form=$('#trial'), status=$('#status');
 const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el;};
 const scale={'1':'非常不同意','2':'不同意','3':'中立','4':'同意','5':'非常同意',na:'未能判斷'};

@@ -1,5 +1,5 @@
 // One random, anonymous id per tab. It never goes in a URL or an export.
-const service='https://xiaozhi-trial-feedback.proud-dune-4381.chatgpt.site';
+const service='https://xiaozhi-study-feedback.workspace-331033.chatgpt.site';
 function visitId(key){
   const generated=crypto.randomUUID();
   try{

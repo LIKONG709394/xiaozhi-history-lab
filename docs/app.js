@@ -1,4 +1,4 @@
-import {callService} from './service.js?v=1315a';
+import {callService} from './service.js?v=1315c';
 // 小智研習室 frontend coordinator (modularized in V13 UI refactor; zero innerHTML).
 import {$, el, notice, safeJson, save, flashFilled, readingGuide, readingLink, syllabusLinks, rights, citation, courseBanner} from './ui.js';
 import {setupResearch} from './research.js';
