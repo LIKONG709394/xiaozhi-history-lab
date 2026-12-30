@@ -60,7 +60,7 @@ async function post(name, payload, signal) {
     updateRuntimeBadge();
   }
   if (!response.ok) {
-    throw Object.assign(Error(friendlyError(data.error, response.status)), {status: response.status, recovery: data.recovery});
+    throw Object.assign(Error(friendlyError(data.error, response.status)), {status: response.status, code:data.code, recovery: data.recovery});
   }
   return data;
 }
@@ -1534,7 +1534,10 @@ async function operation(routeName, payload, label, success) {
   } catch (error) {
     $('topic-status').hidden = false;
     notice('topic-status', controller.signal.aborted ? '已取消生成。' : error.message, !controller.signal.aborted);
-    if (routeName === 'lesson' && !controller.signal.aborted) showRescue(error.recovery, payload);
+    if (error.code==='study_boundary') {
+      if(routeName==='lesson') dismissRescue();
+      if(routeName==='explain') $('explain-input').focus({preventScroll:true});
+    } else if (routeName === 'lesson' && !controller.signal.aborted) showRescue(error.recovery, payload);
     $('topic-status').scrollIntoView({block: 'center'});
   } finally {
     clearInterval(timer);
@@ -1554,18 +1557,20 @@ async function sendTutorMessage(rawText) {
   const req = beginRequest();
   chatRequest = req.controller;
   const log = session.chats[current];
-  const history = log.slice(-6).map(({role, text: msg}) => ({role, text: msg}));
   log.push({role: 'user', text});
   $('tutor-input').value = '';
   chatting = true;
   drawTutor();
   try {
-    const data = await post('interact', {...ids(), task: t.id, mode: $('mode').value, student_message: text, history, config: generatorConfigPayload()}, req.signal);
+    const data = await post('interact', {...ids(), task: t.id, mode: $('mode').value, student_message: text, config: generatorConfigPayload()}, req.signal);
     if (!req.live()) return;
     log.push({role: 'assistant', text: data.reply, model: data.model});
     session.followUps[current] = data.follow_ups;
   } catch (error) {
-    if (req.live()) log.push({role: 'assistant', text: '⚠ ' + error.message});
+    if (req.live()) {
+      if(error.code==='study_boundary') log.pop();
+      log.push({role:'assistant',text:'⚠ '+error.message});
+    }
   } finally {
     if (req.live()) {
       chatRequest = null;

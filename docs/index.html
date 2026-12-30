@@ -9,7 +9,7 @@
   <title>小智研習室 · 中國歷史</title>
   <link rel="icon" href="./seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js?v=1315c"></script>
+  <script type="module" src="./app.js?v=1316"></script>
 </head>
 <body data-track="junior" data-view-mode="planner">
   <header class="top">
@@ -18,7 +18,7 @@
         <b class="seal" aria-hidden="true">知</b>
         <span class="brand-text">
           <span class="brand-title">小智研習室</span>
-          <small class="brand-sub">Knowing When Not to Help · V13.15.1</small>
+          <small class="brand-sub">Knowing When Not to Help · V13.16</small>
         </span>
       </a>
       <nav aria-label="主要導覽">
@@ -88,7 +88,7 @@
             <h2>今天想研究哪段中國歷史？</h2>
             <button type="button" id="close-planner" class="ghost small-btn" hidden>返回當前研習</button>
           </div>
-          <p class="start-hint">輸入你想研習的課題，或在<a href="#course-shelf">「按課程選讀」</a>挑選課題。</p>
+          <p class="start-hint">請輸入中國歷史課題和學習難點，或在<a href="#course-shelf">「按課程選讀」</a>挑選課題。</p>
           <form id="topic-form" class="planner-form">
             <div id="pilot-message" class="muted notice" hidden></div>
 
@@ -233,7 +233,7 @@
                 <label class="goal-pill"><input type="radio" name="reading-need" value="reason"><strong>不知怎樣推論</strong><small>讀懂了，卻不知能說明甚麼</small></label>
               </div>
             </fieldset>
-            <label for="explain-input">你想問哪個字、哪一句，或哪個想法？</label>
+            <label for="explain-input">請圍繞本課史料提問。你讀不懂哪個字、哪一句，或哪個想法？</label>
             <small class="quote-tip" id="reading-tip">可以只貼原詞，也可以把它放在「」內再寫疑問。</small>
             <textarea id="explain-input" rows="2" maxlength="400" required minlength="1" aria-describedby="reading-tip" placeholder="我讀到「……」，但不明白……"></textarea>
             <div class="reading-actions">
@@ -410,7 +410,7 @@
               <div id="tutor-suggestions" class="chips tutor-chips"></div>
               <form id="tutor-form" class="tutor-form">
                 <label for="tutor-input" class="sr-only">向小智提問</label>
-                <input id="tutor-input" type="text" maxlength="400" aria-label="向小智提問" placeholder="提問史料詞語、驗證推論或追問背景…" autocomplete="off">
+                <input id="tutor-input" type="text" maxlength="400" aria-label="向小智提問" placeholder="只限本課中國歷史問題，請勿填寫個人資料…" autocomplete="off">
                 <button class="primary" id="tutor-send">發送</button>
               </form>
             </section>

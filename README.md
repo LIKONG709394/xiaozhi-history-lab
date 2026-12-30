@@ -6,6 +6,10 @@
 
 *A Chinese history learning project exploring when a tutor should offer a hint, step back, and let a learner interpret a new source independently.*
 
+## 研習範圍
+
+小智只協助中國歷史研習，包括香港史、各民族歷史，以及以中國為主線的對外交流。可提問字詞、查證史料和討論推論。離題時，請改用課題或原文重新提問。系統拒絕的提問不會推進進度，已交由模型判斷的請求仍會計入共用額度。請勿輸入私人資料。
+
 ## 開始研習
 
 1. 選擇學段，自行輸入課題和學習難點，或從課程目錄選讀。
@@ -39,4 +43,4 @@
 
 網頁由 GitHub Pages 提供。史料檢索、模型請求、批改、進度及配額由獨立的伺服器處理。伺服器憑證、學生紀錄、批改準則及研究歸檔不隨前端公開。下載網頁檔案可查看介面，連接教學服務需使用獲授權的已發佈網址。
 
-香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.15.1
+香港教育大學 BSc(AI&EdTech) · INT4104 畢業設計 · V13.16
