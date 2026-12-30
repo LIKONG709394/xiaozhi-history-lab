@@ -1305,6 +1305,18 @@ function beginRequest() {
   };
 }
 
+function offerRevision(status, field, label='返回修改') {
+  const input=$(field);
+  if(!input || !input.getClientRects().length) return;
+  const button=el('button',label,'ghost small-btn');
+  button.type='button';
+  button.onclick=()=>{
+    input.focus({preventScroll:true});
+    input.scrollIntoView({block:'center'});
+  };
+  $(status).append(' ',button);
+}
+
 async function submitAction(action) {
   if (!activePack || activePack.expired || working || generatingTopic) return;
   const t = practiceTasks()[current];
@@ -1349,6 +1361,7 @@ async function submitAction(action) {
       working = false;
       drawTask();
       if (error) notice(status, error.message, true);
+      if(error?.code==='study_boundary') offerRevision(status,short?'short-input':'transfer-reason');
     }
   }
 }
@@ -1535,8 +1548,12 @@ async function operation(routeName, payload, label, success) {
     $('topic-status').hidden = false;
     notice('topic-status', controller.signal.aborted ? '已取消生成。' : error.message, !controller.signal.aborted);
     if (error.code==='study_boundary') {
-      if(routeName==='lesson') dismissRescue();
-      if(routeName==='explain') $('explain-input').focus({preventScroll:true});
+      if(routeName==='lesson') {
+        dismissRescue();
+        offerRevision('topic-status','topic-input','修改課題');
+        offerRevision('topic-status','need-input','修改難點');
+      } else if(routeName==='explain') offerRevision('topic-status','explain-input');
+      else if(routeName==='advance') offerRevision('topic-status','lesson-summary');
     } else if (routeName === 'lesson' && !controller.signal.aborted) showRescue(error.recovery, payload);
     $('topic-status').scrollIntoView({block: 'center'});
   } finally {
